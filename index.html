@@ -3,100 +3,379 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Devli-T Links</title>
+    <title>Devli-T | Research & Engineering</title>
     <style>
+        :root {
+            --bg: #fafafa;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --border-hover: #cbd5e1;
+            --badge-bg: #f1f5f9;
+            --badge-text: #334155;
+            --accent: #2563eb;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #0d1117;
+                --card-bg: #161b22;
+                --text-main: #f0f6fc;
+                --text-muted: #8b949e;
+                --border: #30363d;
+                --border-hover: #8b949e;
+                --badge-bg: #21262d;
+                --badge-text: #c9d1d9;
+                --accent: #58a6ff;
+            }
+        }
+
+        [data-theme="dark"] {
+            --bg: #0d1117;
+            --card-bg: #161b22;
+            --text-main: #f0f6fc;
+            --text-muted: #8b949e;
+            --border: #30363d;
+            --border-hover: #8b949e;
+            --badge-bg: #21262d;
+            --badge-text: #c9d1d9;
+            --accent: #58a6ff;
+        }
+
+        [data-theme="light"] {
+            --bg: #fafafa;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --border-hover: #cbd5e1;
+            --badge-bg: #f1f5f9;
+            --badge-text: #334155;
+            --accent: #2563eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: #f4f4f5;
-            color: #333;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 50px 20px;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 40px 20px;
+            transition: background-color 0.2s, color 0.2s;
         }
+
         .container {
             max-width: 680px;
-            width: 100%;
-            text-align: center;
+            margin: 0 auto;
         }
-        .profile-img {
-            width: 96px;
-            height: 96px;
-            border-radius: 50%;
-            margin-bottom: 16px;
-            object-fit: cover;
-            border: 2px solid #e5e7eb;
-        }
-        h1 { margin: 0 0 8px 0; font-size: 22px; font-weight: 700; }
-        p { margin: 0 0 32px 0; color: #666; font-size: 16px; }
-        
-        .link-card {
-            display: block;
-            background-color: white;
-            border: 1px solid #e5e7eb;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-radius: 8px;
-            text-decoration: none;
-            color: #333;
-            font-weight: 600;
-            transition: transform 0.2s, box-shadow 0.2s;
+
+        header {
             display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 32px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 24px;
         }
-        .link-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            border-color: #d1d5db;
+
+        .profile-wrapper {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .profile-img {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid var(--border);
+        }
+
+        h1 {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            margin-top: 8px;
+            display: flex;
+            gap: 12px;
+            font-size: 13px;
+        }
+
+        .nav-links a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+
+        .theme-toggle {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--border-hover);
+            color: var(--text-main);
+        }
+
+        section {
+            margin-bottom: 36px;
+        }
+
+        h2 {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .item-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .item-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            transition: border-color 0.15s ease;
+        }
+
+        .item-card:hover {
+            border-color: var(--border-hover);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 6px;
+        }
+
+        .item-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .item-title:hover {
+            color: var(--accent);
+        }
+
+        .item-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .btn-link {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-main);
+            background-color: var(--badge-bg);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: border-color 0.15s;
+        }
+
+        .btn-link:hover {
+            border-color: var(--border-hover);
+            color: var(--accent);
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
         }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <img src="https://github.com/Devli-T.png" alt="Profile" class="profile-img">
-        
-        <h1>Devli-T</h1>
-        <p>Researcher | Developer</p>
+        <header>
+            <div class="profile-wrapper">
+                <img src="https://github.com/Devli-T.png" alt="Devli-T" class="profile-img">
+                <div>
+                    <h1>Devli-T</h1>
+                    <p class="subtitle">Researcher & Developer</p>
+                    <div class="nav-links">
+                        <a href="https://github.com/Devli-T" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </div>
+            </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">Dark</button>
+        </header>
 
-        <a href="Motifcaller%20ML-Driven%20Decoding%20Tool%20for%20DNA%20Storage%20Data%20Paper.pdf" class="link-card" target="_blank">
-            🧬 Motifcaller: ML-Driven Decoding Tool
-        </a>
+        <main>
+            <section>
+                <h2>Research & Papers</h2>
+                <div class="item-list">
+                    
+                    <div class="item-card">
+                        <div class="item-header">
+                            <a href="Motifcaller%20ML-Driven%20Decoding%20Tool%20for%20DNA%20Storage%20Data%20Paper.pdf" target="_blank" class="item-title">
+                                Motifcaller: Machine Learning-Driven Decoding Tool for DNA Storage Data
+                            </a>
+                        </div>
+                        <p class="item-desc">Machine learning decoder designed to improve error handling and retrieval accuracy in high-density DNA data storage systems.</p>
+                        <div class="item-actions">
+                            <a href="Motifcaller%20ML-Driven%20Decoding%20Tool%20for%20DNA%20Storage%20Data%20Paper.pdf" target="_blank" class="btn-link">Paper [PDF]</a>
+                            <a href="ICUR%20Presentation%20-%20Motifcaller.pptx" target="_blank" class="btn-link">Slides [PPTX]</a>
+                        </div>
+                    </div>
 
-        <a href="ICUR%20Presentation%20-%20Motifcaller.pptx" class="link-card" target="_blank">
-            🎤 ICUR Presentation: Motifcaller
-        </a>
+                    <div class="item-card">
+                        <div class="item-header">
+                            <a href="CoEvolutionary%20Selection%20Training%20for%20Efficient%20DNN%20Training%20Paper.pdf" target="_blank" class="item-title">
+                                CoEvolutionary Selection Training for Efficient Deep Neural Networks
+                            </a>
+                        </div>
+                        <p class="item-desc">Exploring evolutionary optimization and selective sampling mechanisms to reduce computational overhead during deep learning training.</p>
+                        <div class="item-actions">
+                            <a href="CoEvolutionary%20Selection%20Training%20for%20Efficient%20DNN%20Training%20Paper.pdf" target="_blank" class="btn-link">Paper [PDF]</a>
+                        </div>
+                    </div>
 
-        <a href="Global%20Analysis%20of%20CAM%20Testbeds%20(Redacted%20Preview).pdf" class="link-card" target="_blank">
-            🚗 Global Analysis of CAM Testbeds (Redacted Preview)
-        </a>
+                    <div class="item-card">
+                        <div class="item-header">
+                            <a href="Reinforcement%20Learning%20and%20Blackjack%20Paper.pdf" target="_blank" class="item-title">
+                                Reinforcement Learning Applied to Blackjack
+                            </a>
+                        </div>
+                        <p class="item-desc">Analysis of value-based reinforcement learning algorithms and decision convergence policies in stochastic card game environments.</p>
+                        <div class="item-actions">
+                            <a href="Reinforcement%20Learning%20and%20Blackjack%20Paper.pdf" target="_blank" class="btn-link">Paper [PDF]</a>
+                        </div>
+                    </div>
 
-        <a href="CoEvolutionary%20Selection%20Training%20for%20Efficient%20DNN%20Training%20Paper.pdf" class="link-card" target="_blank">
-            🧠 CoEvolutionary Selection Training (DNN)
-        </a>
+                    <div class="item-card">
+                        <div class="item-header">
+                            <a href="EPQ%20Report.pdf" target="_blank" class="item-title">
+                                Design and Architecture of an AI Chef System
+                            </a>
+                        </div>
+                        <p class="item-desc">Research on algorithmic recipe generation, constraint satisfaction models, and automated meal planning.</p>
+                        <div class="item-actions">
+                            <a href="EPQ%20Report.pdf" target="_blank" class="btn-link">Report [PDF]</a>
+                        </div>
+                    </div>
 
-        <a href="Drone%20AI%20(Group%20Project).pdf" class="link-card" target="_blank">
-            🚁 Machine Learning for Autonomous Drones Project Brief
-        </a>
+                </div>
+            </section>
 
-        <a href="Fish%20vs.%20AI%20Machine%20Learning%20Trading%20(Group%20Project).pdf" class="link-card" target="_blank">
-            🐟 Fish vs AI: Trading Competition Project Brief
-        </a>
+            <section>
+                <h2>Technical Projects & Reports</h2>
+                <div class="item-list">
 
-        <a href="EPQ%20Report.pdf" class="link-card" target="_blank">
-            👨‍🍳 EPQ: Best Design of an AI Chef
-        </a>
+                    <div class="item-card">
+                        <div class="item-header">
+                            <a href="Fish%20vs.%20AI%20Machine%20Learning%20Trading%20(Group%20Project).pdf" target="_blank" class="item-title">
+                                Fish vs. AI: Machine Learning Trading Competition
+                            </a>
+                        </div>
+                        <p class="item-desc">Quantitative trading strategies and predictive models benchmarked in simulated market order-book environments.</p>
+                        <div class="item-actions">
+                            <a href="Fish%20vs.%20AI%20Machine%20Learning%20Trading%20(Group%20Project).pdf" target="_blank" class="btn-link">Project Brief [PDF]</a>
+                        </div>
+                    </div>
 
-        <a href="Reinforcement%20Learning%20and%20Blackjack%20Paper.pdf" class="link-card" target="_blank">
-            ♠️ Reinforcement Learning & Blackjack
-        </a>
+                    <div class="item-card">
+                        <div class="item-header">
+                            <a href="Global%20Analysis%20of%20CAM%20Testbeds%20(Redacted%20Preview).pdf" target="_blank" class="item-title">
+                                Global Analysis of Connected & Autonomous Mobility Testbeds
+                            </a>
+                        </div>
+                        <p class="item-desc">Industry research evaluating technical infrastructure, safety protocols, and testing frameworks for autonomous vehicles globally.</p>
+                        <div class="item-actions">
+                            <a href="Global%20Analysis%20of%20CAM%20Testbeds%20(Redacted%20Preview).pdf" target="_blank" class="btn-link">Report [PDF]</a>
+                        </div>
+                    </div>
 
-        <a href="https://github.com/Devli-T" class="link-card" target="_blank">
-            📂 View GitHub Profile
-        </a>
+                    <div class="item-card">
+                        <div class="item-header">
+                            <a href="Drone%20AI%20(Group%20Project).pdf" target="_blank" class="item-title">
+                                Machine Learning for Autonomous Drones
+                            </a>
+                        </div>
+                        <p class="item-desc">Computer vision and trajectory optimization models applied to real-time drone navigation and control systems.</p>
+                        <div class="item-actions">
+                            <a href="Drone%20AI%20(Group%20Project).pdf" target="_blank" class="btn-link">Project Brief [PDF]</a>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; Devli-T</p>
+        </footer>
     </div>
 
+    <script>
+        const toggleBtn = document.getElementById('themeToggle');
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+        
+        function getPreferredTheme() {
+            const saved = localStorage.getItem('theme');
+            if (saved) return saved;
+            return systemDark.matches ? 'dark' : 'light';
+        }
+
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            toggleBtn.textContent = theme === 'dark' ? 'Light' : 'Dark';
+            localStorage.setItem('theme', theme);
+        }
+
+        setTheme(getPreferredTheme());
+
+        toggleBtn.addEventListener('click', () => {
+            const current = document.documentElement.getAttribute('data-theme');
+            setTheme(current === 'dark' ? 'light' : 'dark');
+        });
+    </script>
 </body>
 </html>
